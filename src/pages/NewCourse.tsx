@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { api } from '../api/axios'
 import type { CourseStatus } from '../types.tsx'
 
@@ -7,6 +8,34 @@ const STATUS_LABEL: Record<CourseStatus, string> = {
   EN_CURSO: 'en curso',
   APROBADO: 'aprobado',
   DESAPROBADO: 'desaprobado',
+}
+
+function errorMessage(err: unknown): string {
+  if (!axios.isAxiosError(err) || !err.response) {
+    return 'Error de red (servidor no disponible o timeout)'
+  }
+  switch (err.response.status) {
+    case 400:
+      return '400 Bad Request (datos invalidos)'
+    case 401:
+      return '401 Unauthorized (jwt expirado o invalido)'
+    case 403:
+      return '403 Forbidden (no tienes permiso)'
+    case 404:
+      return '404 Not Found (no existe)'
+    case 409:
+      return '409 Conflict (dato duplicado)'
+    case 422:
+      return '422 Unprocessable Entity (datos invalidos)'
+    case 500:
+      return '500 Internal Server Error (error del servidor)'
+    case 502:
+      return '502 Bad Gateway (servidor no disponible)'
+    case 503:
+      return '503 Service Unavailable (servidor no disponible)'
+    default:
+      return `${err.response.status} ${err.response.statusText}`
+  }
 }
 
 function NewCourse() {
@@ -17,7 +46,7 @@ function NewCourse() {
   const [grade, setGrade] = useState('')
   const [status, setStatus] = useState<CourseStatus | ''>('')
   const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -31,8 +60,8 @@ function NewCourse() {
         status: status === '' ? undefined : status,
       })
       navigate('/dashboard')
-    } catch {
-      setError(true)
+    } catch (err) {
+      setError(errorMessage(err))
       setSubmitting(false)
     }
   }
@@ -43,9 +72,7 @@ function NewCourse() {
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
         {error && (
-          <p className="text-sm text-red-600 dark:text-red-400">
-            no se pudo crear el curso, intenta de nuevo
-          </p>
+          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
         )}
 
         <div className="flex flex-col gap-1.5">

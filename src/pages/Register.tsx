@@ -1,7 +1,36 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { useAuth } from '../context/AuthController.tsx'
 import './AuthForm.css'
+
+function errorMessage(err: unknown): string {
+  if (!axios.isAxiosError(err) || !err.response) {
+    return 'Error de red (servidor no disponible o timeout)'
+  }
+  switch (err.response.status) {
+    case 400:
+      return '400 Bad Request (datos invalidos)'
+    case 401:
+      return '401 Unauthorized (jwt expirado o invalido)'
+    case 403:
+      return '403 Forbidden (no tienes permiso)'
+    case 404:
+      return '404 Not Found (no existe)'
+    case 409:
+      return '409 Conflict (dato duplicado)'
+    case 422:
+      return '422 Unprocessable Entity (datos invalidos)'
+    case 500:
+      return '500 Internal Server Error (error del servidor)'
+    case 502:
+      return '502 Bad Gateway (servidor no disponible)'
+    case 503:
+      return '503 Service Unavailable (servidor no disponible)'
+    default:
+      return `${err.response.status} ${err.response.statusText}`
+  }
+}
 
 function Register() {
   const navigate = useNavigate()
@@ -10,15 +39,15 @@ function Register() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [fullName, setFullName] = useState('')
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     try {
       await register(username, email, password, fullName)
       navigate('/login')
-    } catch {
-      setError(true)
+    } catch (err) {
+      setError(errorMessage(err))
     }
   }
 
@@ -27,9 +56,7 @@ function Register() {
       <form className="login-form" onSubmit={handleSubmit}>
         <h1>crear cuenta</h1>
 
-        {error && (
-          <p className="form-error">no se pudo crear la cuenta, intenta de nuevo</p>
-        )}
+        {error && <p className="form-error">{error}</p>}
 
         <div className="field">
           <label htmlFor="fullName">nombre completo</label>

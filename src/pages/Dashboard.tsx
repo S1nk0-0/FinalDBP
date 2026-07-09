@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { api } from '../api/axios'
 import { useAuth } from '../context/AuthController.tsx'
 import type { Course, CourseStatus } from '../types.tsx'
@@ -26,6 +27,34 @@ const STATUS_BADGE_CLASSES: Record<CourseStatus, string> = {
 
 const PAGE_SIZE = 10
 
+function errorMessage(err: unknown): string {
+  if (!axios.isAxiosError(err) || !err.response) {
+    return 'Error de red (servidor no disponible o timeout)'
+  }
+  switch (err.response.status) {
+    case 400:
+      return '400 Bad Request (datos invalidos)'
+    case 401:
+      return '401 Unauthorized (jwt expirado o invalido)'
+    case 403:
+      return '403 Forbidden (no tienes permiso)'
+    case 404:
+      return '404 Not Found (no existe)'
+    case 409:
+      return '409 Conflict (dato duplicado)'
+    case 422:
+      return '422 Unprocessable Entity (datos invalidos)'
+    case 500:
+      return '500 Internal Server Error (error del servidor)'
+    case 502:
+      return '502 Bad Gateway (servidor no disponible)'
+    case 503:
+      return '503 Service Unavailable (servidor no disponible)'
+    default:
+      return `${err.response.status} ${err.response.statusText}`
+  }
+}
+
 function Dashboard() {
   const navigate = useNavigate()
   const { logout } = useAuth()
@@ -33,7 +62,7 @@ function Dashboard() {
   const [courses, setCourses] = useState<Course[]>([])
   const [totalPages, setTotalPages] = useState(0)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     let cancelled = false
@@ -44,10 +73,10 @@ function Dashboard() {
         if (cancelled) return
         setCourses(response.data.content)
         setTotalPages(response.data.totalPages)
-        setError(false)
+        setError('')
       })
-      .catch(() => {
-        if (!cancelled) setError(true)
+      .catch((err) => {
+        if (!cancelled) setError(errorMessage(err))
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -95,7 +124,7 @@ function Dashboard() {
 
       {!loading && error && (
         <p className="mt-8 text-center text-red-600 dark:text-red-400">
-          No se pudieron cargar
+          {error}
         </p>
       )}
 

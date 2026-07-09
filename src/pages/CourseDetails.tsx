@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import axios from 'axios'
 import { api } from '../api/axios'
 import type { Course, CourseStatus } from '../types.tsx'
 
@@ -7,6 +8,34 @@ const STATUS_LABEL: Record<CourseStatus, string> = {
   EN_CURSO: 'en curso',
   APROBADO: 'aprobado',
   DESAPROBADO: 'desaprobado',
+}
+
+function errorMessage(err: unknown): string {
+  if (!axios.isAxiosError(err) || !err.response) {
+    return 'Error de red (servidor no disponible o timeout)'
+  }
+  switch (err.response.status) {
+    case 400:
+      return '400 Bad Request (datos invalidos)'
+    case 401:
+      return '401 Unauthorized (jwt expirado o invalido)'
+    case 403:
+      return '403 Forbidden (no tienes permiso)'
+    case 404:
+      return '404 Not Found (no existe)'
+    case 409:
+      return '409 Conflict (dato duplicado)'
+    case 422:
+      return '422 Unprocessable Entity (datos invalidos)'
+    case 500:
+      return '500 Internal Server Error (error del servidor)'
+    case 502:
+      return '502 Bad Gateway (servidor no disponible)'
+    case 503:
+      return '503 Service Unavailable (servidor no disponible)'
+    default:
+      return `${err.response.status} ${err.response.statusText}`
+  }
 }
 
 function CourseDetails() {
@@ -18,11 +47,11 @@ function CourseDetails() {
   const [grade, setGrade] = useState('')
   const [status, setStatus] = useState<CourseStatus | ''>('')
   const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState(false)
+  const [loadError, setLoadError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [submitError, setSubmitError] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [deleting, setDeleting] = useState(false)
-  const [deleteError, setDeleteError] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
 
   useEffect(() => {
     let cancelled = false
@@ -38,8 +67,8 @@ function CourseDetails() {
         setGrade(course.grade == null ? '' : String(course.grade))
         setStatus(course.status ?? '')
       })
-      .catch(() => {
-        if (!cancelled) setLoadError(true)
+      .catch((err) => {
+        if (!cancelled) setLoadError(errorMessage(err))
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -62,8 +91,8 @@ function CourseDetails() {
         status: status === '' ? undefined : status,
       })
       navigate('/dashboard')
-    } catch {
-      setSubmitError(true)
+    } catch (err) {
+      setSubmitError(errorMessage(err))
       setSubmitting(false)
     }
   }
@@ -73,8 +102,8 @@ function CourseDetails() {
     try {
       await api.delete(`/courses/${id}`)
       navigate('/dashboard')
-    } catch {
-      setDeleteError(true)
+    } catch (err) {
+      setDeleteError(errorMessage(err))
       setDeleting(false)
     }
   }
@@ -91,7 +120,7 @@ function CourseDetails() {
     return (
       <section className="mx-auto w-full max-w-md px-6 py-10">
         <p className="text-center text-red-600 dark:text-red-400">
-          no se pudo cargar el curso
+          {loadError}
         </p>
       </section>
     )
@@ -103,9 +132,7 @@ function CourseDetails() {
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
         {submitError && (
-          <p className="text-sm text-red-600 dark:text-red-400">
-            no se pudo actualizar el curso, intenta de nuevo
-          </p>
+          <p className="text-sm text-red-600 dark:text-red-400">{submitError}</p>
         )}
 
         <div className="flex flex-col gap-1.5">
@@ -196,9 +223,7 @@ function CourseDetails() {
       </form>
 
       {deleteError && (
-        <p className="mt-4 text-sm text-red-600">
-          no se pudo eliminar el curso, intenta de nuevo
-        </p>
+        <p className="mt-4 text-sm text-red-600">{deleteError}</p>
       )}
 
       <button
