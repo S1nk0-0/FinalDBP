@@ -25,14 +25,14 @@ function Register() {
   return (
     <section id="login">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h1>Crear cuenta</h1>
+        <h1>crear cuenta</h1>
 
         {error && (
-          <p className="form-error">No se pudo crear la cuenta. Intenta de nuevo.</p>
+          <p className="form-error">no se pudo crear la cuenta, intenta de nuevo</p>
         )}
 
         <div className="field">
-          <label htmlFor="fullName">Nombre completo</label>
+          <label htmlFor="fullName">nombre completo</label>
           <input
             id="fullName"
             type="text"
@@ -44,7 +44,7 @@ function Register() {
         </div>
 
         <div className="field">
-          <label htmlFor="username">Usuario</label>
+          <label htmlFor="username">usuario</label>
           <input
             id="username"
             type="text"
@@ -56,7 +56,7 @@ function Register() {
         </div>
 
         <div className="field">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">email</label>
           <input
             id="email"
             type="email"
@@ -68,7 +68,7 @@ function Register() {
         </div>
 
         <div className="field">
-          <label htmlFor="password">Contraseña</label>
+          <label htmlFor="password">contrasena</label>
           <input
             id="password"
             type="password"
@@ -80,11 +80,11 @@ function Register() {
         </div>
 
         <button type="submit" className="submit">
-          Registrarme
+          registrarme
         </button>
 
         <p className="register-link">
-          si ya tienes cuenta: <Link to="/login">Inicia sesión</Link>
+          si ya tienes cuenta: <Link to="/login">inicia sesion</Link>
         </p>
       </form>
     </section>

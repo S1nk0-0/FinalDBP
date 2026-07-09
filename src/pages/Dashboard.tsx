@@ -13,15 +13,15 @@ interface PageCourseResponse {
 }
 
 const STATUS_LABEL: Record<CourseStatus, string> = {
-  EN_CURSO: 'En curso',
-  APROBADO: 'Aprobado',
-  DESAPROBADO: 'Desaprobado',
+  EN_CURSO: 'en curso',
+  APROBADO: 'aprobado',
+  DESAPROBADO: 'desaprobado',
 }
 
 const STATUS_BADGE_CLASSES: Record<CourseStatus, string> = {
-  EN_CURSO: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300',
-  APROBADO: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
-  DESAPROBADO: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+  EN_CURSO: 'bg-yellow-500 text-white',
+  APROBADO: 'bg-green-600 text-white',
+  DESAPROBADO: 'bg-red-600 text-white',
 }
 
 const PAGE_SIZE = 10
@@ -71,37 +71,37 @@ function Dashboard() {
   return (
     <section className="mx-auto w-full max-w-5xl px-6 py-10">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-semibold text-[var(--text-h)]">Mis cursos</h1>
+        <h1 className="text-3xl font-semibold text-[var(--text-h)]">CURSOS</h1>
         <div className="flex items-center gap-3">
           <Link
             to="/courses/new"
-            className="rounded-md bg-[var(--accent-bg)] px-4 py-2 text-sm font-medium text-[var(--accent)]"
+            className="rounded-md border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-h)]"
           >
-            Agregar curso
+            Agregar un curso
           </Link>
           <button
             type="button"
             onClick={handleLogout}
             className="rounded-md border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-h)]"
           >
-            Cerrar sesión
+            cerrar sesion
           </button>
         </div>
       </div>
 
       {loading && (
-        <p className="mt-8 text-center text-[var(--text)]">Cargando cursos...</p>
+        <p className="mt-8 text-center text-[var(--text)]">cargando cursos</p>
       )}
 
       {!loading && error && (
         <p className="mt-8 text-center text-red-600 dark:text-red-400">
-          No se pudieron cargar los cursos. Intenta de nuevo más tarde.
+          No se pudieron cargar
         </p>
       )}
 
       {!loading && !error && courses.length === 0 && (
         <p className="mt-8 text-center text-[var(--text)]">
-          Aún no tienes cursos registrados.
+         No tienes cursos registrados
         </p>
       )}
 
@@ -126,15 +126,15 @@ function Dashboard() {
                 </div>
                 <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-[var(--text)]">
                   <div className="flex gap-1">
-                    <dt className="font-medium">Codigo:</dt>
+                    <dt className="font-medium">codigo</dt>
                     <dd>{course.code}</dd>
                   </div>
                   <div className="flex gap-1">
-                    <dt className="font-medium">Creditos:</dt>
+                    <dt className="font-medium">creditos</dt>
                     <dd>{course.credits}</dd>
                   </div>
                   <div className="flex gap-1">
-                    <dt className="font-medium">Nota:</dt>
+                    <dt className="font-medium">nota</dt>
                     <dd>{course.grade}</dd>
                   </div>
                 </dl>
@@ -149,10 +149,10 @@ function Dashboard() {
               disabled={page === 0}
               className="rounded-md border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-h)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Previous
+              previous
             </button>
             <span className="text-sm text-[var(--text)]">
-              Página {totalPages === 0 ? 0 : page + 1} de {totalPages}
+              Pagina {totalPages === 0 ? 0 : page + 1} de {totalPages}
             </span>
             <button
               type="button"
@@ -160,7 +160,7 @@ function Dashboard() {
               disabled={page + 1 >= totalPages}
               className="rounded-md border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-h)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Next
+              next
             </button>
           </div>
         </>

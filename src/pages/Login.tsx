@@ -23,14 +23,14 @@ function Login() {
   return (
     <section id="login">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h1>Iniciar sesión</h1>
+        <h1>iniciar sesion</h1>
 
         {error && (
-          <p className="form-error">Usuario o contraseña incorrectos.</p>
+          <p className="form-error">usuario o contrasena incorrectos</p>
         )}
 
         <div className="field">
-          <label htmlFor="username">Usuario</label>
+          <label htmlFor="username">usuario</label>
           <input
             id="username"
             type="text"
@@ -42,7 +42,7 @@ function Login() {
         </div>
 
         <div className="field">
-          <label htmlFor="password">Contraseña</label>
+          <label htmlFor="password">contrasena</label>
           <input
             id="password"
             type="password"
@@ -54,11 +54,11 @@ function Login() {
         </div>
 
         <button type="submit" className="submit">
-          Ingresar
+          Iniciar sesion
         </button>
 
         <p className="register-link">
-          Para registrarte: <Link to="/register">Regístrate</Link>
+          para registrarte: <Link to="/register">registrate</Link>
         </p>
       </form>
     </section>
