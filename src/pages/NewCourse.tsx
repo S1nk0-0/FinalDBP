@@ -129,7 +129,7 @@ function NewCourse() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-md border-2 border-transparent bg-[var(--accent-bg)] px-4 py-2.5 font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent-border)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 rounded-md bg-[var(--accent-bg)] px-4 py-2.5 font-medium text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? 'Guardando...' : 'Crear curso'}
         </button>

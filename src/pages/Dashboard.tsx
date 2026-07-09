@@ -75,14 +75,14 @@ function Dashboard() {
         <div className="flex items-center gap-3">
           <Link
             to="/courses/new"
-            className="rounded-md border-2 border-transparent bg-[var(--accent-bg)] px-4 py-2 text-sm font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent-border)]"
+            className="rounded-md bg-[var(--accent-bg)] px-4 py-2 text-sm font-medium text-[var(--accent)]"
           >
             Agregar curso
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-md border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-h)] transition-colors hover:border-[var(--accent-border)]"
+            className="rounded-md border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-h)]"
           >
             Cerrar sesión
           </button>
@@ -112,7 +112,7 @@ function Dashboard() {
               <Link
                 key={course.id}
                 to={`/courses/${course.id}`}
-                className="flex flex-col gap-3 rounded-lg border border-[var(--border)] p-4 transition-colors hover:border-[var(--accent-border)]"
+                className="flex flex-col gap-3 rounded-lg border border-[var(--border)] p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="text-lg font-medium text-[var(--text-h)]">
